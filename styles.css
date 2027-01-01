@@ -153,3 +153,39 @@ button,select,input,a{touch-action:manipulation;-webkit-tap-highlight-color:tran
   .tuner-strings{grid-template-columns:repeat(2,1fr)}
   .hero-nav{grid-template-columns:1fr 1fr}
 }
+
+/* ---------- Mobile UX v2: app-like shell ---------- */
+.bottom-nav{display:none}
+@media(max-width:760px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .hero{padding:30px 16px 22px}
+  .kicker{font-size:.66rem;letter-spacing:.18em}
+  .hero h1{font-size:1.95rem;line-height:1.15}
+  .lede{font-size:.97rem;line-height:1.55;margin-bottom:16px}
+  .hero-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;
+    margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hero-nav::-webkit-scrollbar{display:none}
+  .hero-nav a{flex:0 0 auto;padding:11px 16px}
+  main{padding:14px 10px 24px;gap:14px}
+  .card{padding:18px 14px;scroll-margin-top:12px}
+  .card p{font-size:.98rem}
+  .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;
+    z-index:60;background:rgba(61,15,16,.97);border-top:2px solid var(--gold);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+  .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;color:#ffe9bd;
+    text-decoration:none;font-size:.72rem;padding:7px 2px;border-radius:12px;min-height:52px;
+    justify-content:center}
+  .bottom-nav a span{font-size:1.25rem;line-height:1}
+  .bottom-nav a:active{background:rgba(232,200,119,.22)}
+  .fretboard-wrap{margin:12px -14px;padding:0 14px;-webkit-overflow-scrolling:touch}
+  .fb-string-label{position:sticky;left:0;background:#4a2612;z-index:2;border-radius:6px}
+  .module{padding:14px}
+  .module ul{padding-left:20px}
+  .tune .notation{font-size:1.05rem;line-height:2.1;word-spacing:.15em}
+  .session-status{position:sticky;top:8px;z-index:5;box-shadow:0 6px 18px rgba(92,26,27,.15)}
+  .sequence{gap:7px}
+  .controls{gap:10px}
+  .scale-info{font-size:.95rem}
+  footer{padding-bottom:8px}
+}
