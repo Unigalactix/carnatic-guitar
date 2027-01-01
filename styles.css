@@ -189,3 +189,16 @@ button,select,input,a{touch-action:manipulation;-webkit-tap-highlight-color:tran
   .scale-info{font-size:.95rem}
   footer{padding-bottom:8px}
 }
+
+/* ---------- Fix: page must never overflow phone width ---------- */
+html,body{overflow-x:hidden;max-width:100%}
+main{width:100%}
+.card{min-width:0;max-width:100%}
+.fretboard-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.hero-nav{max-width:100%}
+img,select,input{max-width:100%}
+@media(max-width:760px){
+  .fretboard{min-width:640px}
+  .card{overflow:hidden}
+  .fretboard-wrap{overflow-x:auto}
+}
