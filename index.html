@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carnatic Guitar Academy — Sa Ri Ga Ma on Six Strings</title>
+<meta name="description" content="Learn guitar through Indian Carnatic notes: tuner, sargam practice, ragas like Hindolam and Mohanam, A minor and every scale module, basics to advanced.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">సరిగమ పదనిస · SA RI GA MA PA DHA NI SA</p>
+    <h1>Carnatic Guitar Academy</h1>
+    <p class="lede">A complete teaching report and practice studio: tune your guitar, learn the fretboard in
+    Carnatic sargam, master every scale family from A minor to Kalyani, and grow from your first
+    sarali varisai to gamaka-rich advanced playing.</p>
+    <nav class="hero-nav">
+      <a href="#tuner">🎸 Tuner</a><a href="#fretboard">Fretboard</a><a href="#modules">Modules</a>
+      <a href="#ragas">Ragas</a><a href="#tunes">Tunes</a><a href="#practice">Practice</a><a href="#session">🎙 Session Tracker</a><a href="#knowledge">Knowledge</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ TUNER ============ -->
+<section id="tuner" class="card">
+  <h2>1 · Tune Your Guitar</h2>
+  <p>Standard tuning, low to high: <strong>E A D G B e</strong>. Tap a string to hear its reference pitch
+  (pluck synth), tune by ear, or start the microphone tuner and pluck one string at a time.</p>
+  <div class="tuner-strings" id="tunerStrings"></div>
+  <div class="mic-tuner">
+    <button id="micBtn" class="btn primary">🎙 Start microphone tuner</button>
+    <div class="mic-readout">
+      <div class="mic-note" id="micNote">—</div>
+      <div class="cents-track"><div class="cents-center"></div><div class="cents-needle" id="centsNeedle"></div></div>
+      <div class="mic-detail" id="micDetail">Microphone off. Your audio never leaves this page.</div>
+    </div>
+  </div>
+  <details class="tips"><summary>Tuning tips</summary>
+    <ul>
+      <li>Always tune <em>up</em> to the note: if sharp, go below and come back up. It holds pitch better.</li>
+      <li>New strings stretch — tune, gently pull each string, tune again. Repeat 3–4 times.</li>
+      <li>Check with harmonics: 12th-fret harmonic should match the open string one octave up.</li>
+      <li>In Carnatic terms with Sa = E (open 6th string), your open strings are Sa–Ma–Ni♭–Ga–Dha–Ṡa:
+      a ready-made drone for practice.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ FRETBOARD ============ -->
+<section id="fretboard" class="card">
+  <h2>2 · The Fretboard in Sargam</h2>
+  <p>Pick a <strong>Sa</strong> (root) and a scale. Every highlighted fret is a scale note, labeled with its
+  Carnatic swara. Click any fret to hear it. This one picture replaces memorizing note names:
+  wherever Sa moves, the swara pattern moves with it.</p>
+  <div class="controls">
+    <label>Sa (root)
+      <select id="rootSelect"></select>
+    </label>
+    <label>Scale / Raga
+      <select id="scaleSelect"></select>
+    </label>
+    <button id="playScaleBtn" class="btn primary">▶ Play arohana–avarohana</button>
+    <label class="tempo">Tempo <input type="range" id="tempoRange" min="40" max="180" value="84"> <span id="tempoVal">84</span> BPM</label>
+  </div>
+  <div class="scale-info" id="scaleInfo"></div>
+  <div class="fretboard-wrap"><div class="fretboard" id="fretboard"></div></div>
+  <div class="sequence" id="sequenceDisplay" aria-live="polite"></div>
+</section>
+
+<!-- ============ MODULES ============ -->
+<section id="modules" class="card">
+  <h2>3 · Learning Modules — Basics to Advanced</h2>
+  <p>Work top to bottom. Tick modules off as you master them; progress saves on this device.
+  Every module pairs the Western name with its Carnatic identity, because they are the same music
+  seen from two shores.</p>
+  <div id="moduleList"></div>
+</section>
+
+<!-- ============ RAGAS ============ -->
+<section id="ragas" class="card">
+  <h2>4 · Raga Knowledge</h2>
+  <p>A <strong>raga</strong> is more than a scale: it is a melodic personality — which swaras it uses,
+  which it leans on, how it ascends (arohana) and descends (avarohana), and the gamakas (ornaments)
+  that make it sing. These are the essential ones for guitar.</p>
+  <div class="raga-grid" id="ragaGrid"></div>
+</section>
+
+<!-- ============ TUNES ============ -->
+<section id="tunes" class="card">
+  <h2>5 · Example Tunes in Sargam</h2>
+  <p>Play-along melodies written the way Carnatic teachers write them — swara by swara.
+  Choose your Sa above; the tunes transpose with it. Start slow, sing the swaras aloud while you play,
+  then speed up. (Structure inspired by classic Indian guitar primers: rhymes first, then devotional
+  and patriotic melodies.)</p>
+  <div id="tuneList"></div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section id="practice" class="card">
+  <h2>6 · Daily Practice Studio</h2>
+  <div class="practice-grid">
+    <div class="practice-box">
+      <h3>Sarali Varisai</h3>
+      <p>The foundational Carnatic finger exercises. Play each pattern in your chosen scale,
+      ascending and descending, without looking at your fingers.</p>
+      <div id="varisaiList"></div>
+    </div>
+    <div class="practice-box">
+      <h3>Metronome</h3>
+      <p>Tala is rhythm with architecture. Practice in Adi talam (8 beats) or Rupaka (6).</p>
+      <div class="controls">
+        <label>Beats
+          <select id="talaSelect"><option value="8">Adi · 8</option><option value="6">Rupaka · 6</option>
+          <option value="4">Chatusra · 4</option><option value="7">Misra · 7</option></select>
+        </label>
+        <button id="metroBtn" class="btn primary">▶ Start</button>
+      </div>
+      <div class="tala-dots" id="talaDots"></div>
+      <h3>30-minute routine</h3>
+      <ol class="routine">
+        <li><strong>5 min</strong> — Tune + open-string drone, sing Sa–Pa–Ṡa.</li>
+        <li><strong>10 min</strong> — Sarali varisai in today's raga, 3 tempos.</li>
+        <li><strong>10 min</strong> — One tune or module exercise, slow and clean.</li>
+        <li><strong>5 min</strong> — Free improvisation (alapana) over a Sa drone. No wrong notes, only unexplored ones.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SESSION TRACKER ============ -->
+<section id="session" class="card">
+  <h2>7 · Listen &amp; Track My Playing</h2>
+  <p>Play your real guitar and the page listens through your microphone, detects each note,
+  checks it against the exercise, and scores your session. Results are saved in this
+  browser's memory, so your progress history is here when you come back. Audio is analyzed
+  on-device only — nothing is recorded or uploaded.</p>
+  <div class="controls">
+    <label>Exercise
+      <select id="sessionExercise"></select>
+    </label>
+    <button id="sessionBtn" class="btn primary">🎙 Start listening session</button>
+    <button id="sessionResetBtn" class="btn">Reset notes</button>
+  </div>
+  <div class="session-status" id="sessionStatus">Choose an exercise, then start listening and play the highlighted note.</div>
+  <div class="sequence" id="sessionSequence"></div>
+  <div class="session-stats" id="sessionStats"></div>
+  <h3>Saved session history</h3>
+  <div id="sessionHistory"></div>
+  <button id="clearHistoryBtn" class="btn">Clear saved history</button>
+</section>
+
+<!-- ============ KNOWLEDGE ============ -->
+<section id="knowledge" class="card">
+  <h2>8 · Music Knowledge</h2>
+  <div class="knowledge-grid">
+    <article>
+      <h3>Carnatic music</h3>
+      <p>The classical music of South India, built on <strong>raga</strong> (melody), <strong>tala</strong>
+      (rhythm cycle) and <strong>gamaka</strong> (ornamentation — slides, oscillations and bends that
+      guitarists reproduce with hammer-ons, pull-offs, slides and string bends). Its 72 parent scales,
+      the <em>melakarta</em> system, contain every Western major/minor mode and far more.</p>
+    </article>
+    <article>
+      <h3>Hindustani music</h3>
+      <p>The North Indian classical tradition. Same sargam roots, different raga names and a more
+      improvisational, alap-heavy style. Hindolam in Carnatic is Malkauns in Hindustani;
+      Mohanam is Bhoopali; Kalyani is Yaman.</p>
+    </article>
+    <article>
+      <h3>The 12 swara positions</h3>
+      <p>Sa Ri₁ Ri₂/Ga₁ Ga₂ Ri₃/Ga₃ Ma₁ Ma₂ Pa Dha₁ Dha₂/Ni₁ Ni₂ Dha₃/Ni₃ — twelve semitones,
+      exactly the guitar's twelve frets per octave. One fret = one semitone = one swara step.
+      That is why Carnatic music maps onto guitar so naturally.</p>
+    </article>
+    <article>
+      <h3>Major, minor &amp; modes</h3>
+      <p>Western "major" is raga <strong>Shankarabharanam</strong> (melakarta 29). Natural minor is
+      <strong>Natabhairavi</strong> (20), harmonic minor is <strong>Keeravani</strong> (21),
+      Dorian is <strong>Kharaharapriya</strong> (22), Mixolydian is <strong>Harikambhoji</strong> (28),
+      Lydian is <strong>Kalyani</strong> (65). Learning modes = learning melakartas.</p>
+    </article>
+    <article>
+      <h3>Gamaka on guitar</h3>
+      <p>Slide (jaru) into notes instead of landing on them; bend Ri up toward Ga and release;
+      oscillate (kampitam) with slow wide vibrato; use hammer-ons/pull-offs for sphuritam grace notes.
+      This is the difference between playing Carnatic notes and playing Carnatic music.</p>
+    </article>
+    <article>
+      <h3>Shruti &amp; drone</h3>
+      <p>Shruti is the tonic pitch everything relates to — your Sa. Carnatic musicians practice against
+      a tanpura drone (Sa–Pa–Ṡa). On guitar, let open strings ring as your drone while you play
+      melodies above them, especially in E, A and D.</p>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <p>Carnatic Guitar Academy · Built for daily practice · Sargam: Sa Ri Ga Ma Pa Dha Ni Ṡa ·
+  Progress and preferences stay in your browser.</p>
+</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
